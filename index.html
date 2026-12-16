@@ -5,352 +5,593 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>深圳市亚森科技有限公司 · 企业级 AI 解决方案 | ai.tctec.com</title>
   <meta name="description" content="深圳市亚森科技有限公司（SHENZHEN ASCEN TECHNOLOGY CO., LTD）面向深圳及粤港澳大湾区企业提供企业级 AI 解决方案、智能体开发、私有化部署与实战内训。" />
+  <link rel="icon" type="image/webp" href="assets/favicon.webp" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#top" class="brand">
-        <span class="brand-mark">ASCEN</span>
-        <span class="brand-text">
+      <a href="#top" class="brand" aria-label="深圳市亚森科技有限公司首页">
+        <img src="assets/ascen-logo.webp" alt="深圳市亚森科技有限公司 Logo" class="brand-logo" width="32" height="32" />
+        <div class="brand-text">
           <strong>深圳市亚森科技有限公司</strong>
-          <small>ai.tctec.com · 企业级 AI 解决方案</small>
-        </span>
+          <span class="brand-mono">AI SOLUTIONS · ai.tctec.com</span>
+        </div>
       </a>
+
       <nav class="nav-links" aria-label="主导航">
         <a href="#packages">推荐方案</a>
         <a href="#modules">业务模块</a>
-        <a href="#delivery">交付形态</a>
+        <a href="#estimator">ROI 测算</a>
+        <a href="#delivery">交付架构</a>
         <a href="#terms">商务条款</a>
-        <a href="#contact" class="nav-cta">预约咨询</a>
       </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn-nav-cta">预约调研</a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="打开导航菜单"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
     </div>
   </header>
 
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="移动端导航">
+      <a href="#packages">01 / 推荐方案</a>
+      <a href="#modules">02 / 业务模块</a>
+      <a href="#estimator">03 / ROI 测算</a>
+      <a href="#delivery">04 / 交付架构</a>
+      <a href="#terms">05 / 商务条款</a>
+      <a href="#contact" class="mobile-nav-cta">预约业务调研 →</a>
+    </nav>
+  </div>
+
   <main id="top">
+    <!-- Hero Section -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">深圳及粤港澳大湾区 · 实体与成长型企业 AI 落地</div>
-          <h1>先小切口验证 ROI，<br />再按部门稳步扩充</h1>
-          <p class="hero-desc">
-            面向大湾区制造、跨境贸易、专业服务与中大型集团，提供可量化的企业级 AI 智能体开发、私有化部署与实战内训，让 AI 真正融入企微、钉钉、飞书与 ERP/CRM 核心流程。
-          </p>
-          <div class="hero-actions">
-            <a href="#packages" class="btn btn-primary">查看标准报价方案</a>
-            <a href="#contact" class="btn btn-secondary">预约 POC 原型验证</a>
-          </div>
-          <div class="hero-meta">
-            <div><strong>1 – 2 周</strong><span>轻量工具快速上线</span></div>
-            <div><strong>30% – 50%</strong><span>核心环节提效目标</span></div>
-            <div><strong>内网不出域</strong><span>支持本地/专有云部署</span></div>
-          </div>
+      <canvas id="heroGridCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-container">
+        <div class="editorial-meta-bar">
+          <span><i class="signal-dot" aria-hidden="true"></i>SHENZHEN &amp; GREATER BAY AREA</span>
+          <span>ENTERPRISE AI ENGINEERING</span>
+          <span>CNY STANDARD QUOTATION</span>
         </div>
-        <aside class="hero-panel" aria-label="报价单概览">
-          <div class="panel-tag">STANDARD QUOTATION</div>
-          <h2>企业级 AI 服务标准概览</h2>
-          <ul class="panel-list">
-            <li><span>适用区域</span><strong>深圳及粤港澳大湾区</strong></li>
-            <li><span>货币单位</span><strong>人民币（CNY）</strong></li>
-            <li><span>主推方案</span><strong>部门提效版 ¥3万 – 8万</strong></li>
-            <li><span>POC 验证</span><strong>¥3,000 – ¥8,000（签约全额抵扣）</strong></li>
-            <li><span>内训参考</span><strong>¥5,000 – 1.2万 / 天</strong></li>
-          </ul>
-          <p class="panel-note">注：软件实施与咨询参考价，不含税点、第三方 API 消耗及硬件采购。</p>
-        </aside>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              <span class="reveal-line"><span>先小切口验证 ROI，</span></span>
+              <span class="reveal-line"><span>再按部门稳步扩充</span></span>
+            </h1>
+            <p class="hero-lead reveal-fade">
+              面向深圳及粤港澳大湾区制造、跨境贸易、专业服务与中大型集团，提供可量化的企业级 AI 智能体开发、私有化部署与实战内训，深度融入企微、钉钉、飞书与 ERP/CRM 核心流程。
+            </p>
+            <div class="hero-actions reveal-fade">
+              <a href="#packages" class="btn btn-primary">查看标准方案</a>
+              <a href="#estimator" class="btn btn-outline">在线测算预算</a>
+            </div>
+          </div>
+
+          <aside class="hero-ledger reveal-fade" aria-label="核心交付基准">
+            <div class="ledger-header">
+              <span>STANDARD BENCHMARKS</span>
+              <span class="mono">2026</span>
+            </div>
+            <div class="ledger-rows">
+              <div class="ledger-row">
+                <span class="ledger-label">快速验证周期</span>
+                <strong class="ledger-val mono">1 – 2 周</strong>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-label">核心环节提效目标</span>
+                <strong class="ledger-val mono">30% – 50%</strong>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-label">数据安全边界</span>
+                <strong class="ledger-val">内网不出域（本地 / 专有云）</strong>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-label">POC 原型验证</span>
+                <strong class="ledger-val mono">¥3,000 – ¥8,000 <small>签约全额抵扣</small></strong>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-label">企业实战内训</span>
+                <strong class="ledger-val mono">¥5,000 – 1.2万 / 天</strong>
+              </div>
+            </div>
+            <p class="ledger-footnote">
+              注：软件实施与咨询参考价，不含税点、第三方 API 消耗及硬件采购。
+            </p>
+          </aside>
+        </div>
+
+        <figure class="hero-visual-frame reveal-fade">
+          <div class="hero-visual-viewport">
+            <img
+              src="assets/hero-architecture.jpg"
+              alt="深圳市亚森科技有限公司企业级 AI 研发与工程化落地环境"
+              class="hero-visual-img"
+              id="heroParallaxImg"
+            />
+          </div>
+          <figcaption class="visual-caption">
+            <span class="mono">FIG 01 // ENGINEERING LAB</span>
+            <span>工程化 AI 落地体系 — 从单点高频工具到跨系统智能体与私有化算力底座</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="packages" class="section">
+    <!-- Section 01: Three-Tier Packages -->
+    <section id="packages" class="section section-gray">
       <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">01 / 推荐打包方案</span>
-          <h2>按企业规模与落地深度阶梯配置</h2>
-          <p>支持“先小切口验证 ROI，再按部门扩充”，控制试错成本。</p>
+        <div class="section-head reveal-fade">
+          <div class="section-index mono">01 / STANDARD PACKAGES</div>
+          <div class="section-head-row">
+            <h2>推荐打包方案</h2>
+            <p>按企业规模与落地深度阶梯配置，支持“先小切口验证 ROI，再按部门扩充”。</p>
+          </div>
         </div>
 
-        <div class="package-grid">
-          <article class="card">
-            <div class="card-top">
-              <span class="badge">10–50 人团队 · 小微 / 外贸</span>
+        <div class="tier-grid reveal-fade">
+          <!-- Tier 1 -->
+          <article class="tier-cell">
+            <div class="tier-bar"></div>
+            <div class="tier-header">
+              <div class="tier-meta mono">TIER 01 · 10–50 人团队（小微 / 外贸）</div>
               <h3>入门体验版</h3>
-              <div class="price">¥0.8万 – 2万</div>
-              <div class="cycle">参考周期：1 – 2 周</div>
+              <div class="tier-price mono">¥0.8万 – 2万</div>
+              <div class="tier-cycle mono">参考周期：1 – 2 周</div>
             </div>
-            <ul class="feature-list">
+            <ul class="tier-list">
               <li>1 天管理层及业务团队 AI 实战内训</li>
               <li>1 个高频轻量工具落地（企业知识库 / 文案工作流 / 合同初审）</li>
               <li>基础 Prompt 模板库与操作手册交付</li>
             </ul>
-            <a href="#contact" class="card-link">咨询入门体验版 →</a>
+            <div class="tier-footer">
+              <button type="button" class="btn-tier" data-preset="starter">选此方案测算 →</button>
+            </div>
           </article>
 
-          <article class="card card-featured">
-            <div class="featured-ribbon">主推方案</div>
-            <div class="card-top">
-              <span class="badge">50–300 人企业 · 成长型 / 工厂 / 跨境</span>
-              <h3>部门提效版</h3>
-              <div class="price">¥3万 – 8万</div>
-              <div class="cycle">参考周期：3 – 6 周</div>
+          <!-- Tier 2 (Featured) -->
+          <article class="tier-cell tier-cell-featured">
+            <div class="tier-bar tier-bar-signal"></div>
+            <div class="tier-featured-strip">
+              <span class="mono">RECOMMENDED</span>
+              <span>主推方案</span>
             </div>
-            <ul class="feature-list">
+            <div class="tier-header">
+              <div class="tier-meta mono">TIER 02 · 50–300 人企业（成长型 / 工厂 / 跨境）</div>
+              <h3>部门提效版</h3>
+              <div class="tier-price mono">¥3万 – 8万</div>
+              <div class="tier-cycle mono">参考周期：3 – 6 周</div>
+            </div>
+            <ul class="tier-list">
               <li>2–3 个核心业务智能体（客服 / 销售 / 知识库 / 单据自动录入）</li>
               <li>深度接入企业微信、钉钉或飞书工作台</li>
               <li>打通现有表格或 1–2 个轻量化业务系统 API</li>
             </ul>
-            <div class="roi-box">
-              ROI 锚点：投入低于 1 名员工半年成本，核心环节提效 30%–50%
+            <div class="roi-callout">
+              <span class="roi-tag mono">ROI BENCHMARK</span>
+              <p>投入低于 1 名员工半年成本，核心环节提效 30%–50%</p>
             </div>
-            <a href="#contact" class="card-link">预约部门提效评估 →</a>
+            <div class="tier-footer">
+              <button type="button" class="btn-tier btn-tier-primary" data-preset="department">选此方案测算 →</button>
+            </div>
           </article>
 
-          <article class="card">
-            <div class="card-top">
-              <span class="badge">中大型企业 / 制造 / 集团</span>
+          <!-- Tier 3 -->
+          <article class="tier-cell">
+            <div class="tier-bar"></div>
+            <div class="tier-header">
+              <div class="tier-meta mono">TIER 03 · 中大型企业 / 制造 / 集团</div>
               <h3>私有化定制版</h3>
-              <div class="price">¥12万 – 35万+</div>
-              <div class="cycle">参考周期：6 – 12 周</div>
+              <div class="tier-price mono">¥12万 – 35万+</div>
+              <div class="tier-cycle mono">参考周期：6 – 12 周</div>
             </div>
-            <ul class="feature-list">
+            <ul class="tier-list">
               <li>开源大模型本地 / 专有云部署与行业数据微调</li>
               <li>多部门权限隔离知识库与 ChatBI 经营驾驶舱</li>
               <li>深度集成 ERP / CRM / MES / OA 核心系统，核心数据不出内网</li>
             </ul>
-            <a href="#contact" class="card-link">定制私有化架构 →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="modules" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">02 / 按业务模块单项报价</span>
-          <h2>七大核心业务模块，支持独立采购或组合选配</h2>
-          <p>点击下方模块标签，快速查看对应交付范围、标准版与定制集成版参考报价。</p>
-        </div>
-
-        <div class="module-tabs" role="tablist" aria-label="业务模块筛选">
-          <button class="tab-btn active" data-module="all" role="tab" aria-selected="true">全部模块</button>
-          <button class="tab-btn" data-module="sales" role="tab" aria-selected="false">营销与销售</button>
-          <button class="tab-btn" data-module="service" role="tab" aria-selected="false">客户服务</button>
-          <button class="tab-btn" data-module="office" role="tab" aria-selected="false">内部办公</button>
-          <button class="tab-btn" data-module="rd" role="tab" aria-selected="false">研发与 IT</button>
-          <button class="tab-btn" data-module="supply" role="tab" aria-selected="false">供应链制造</button>
-          <button class="tab-btn" data-module="finance" role="tab" aria-selected="false">财务法务人力</button>
-          <button class="tab-btn" data-module="bi" role="tab" aria-selected="false">经营决策</button>
-        </div>
-
-        <div class="module-grid" id="moduleGrid">
-          <article class="module-card" data-category="sales">
-            <div class="module-head">
-              <span class="module-num">01</span>
-              <div>
-                <h3>营销与销售</h3>
-                <span class="module-tag">获客与增长</span>
-              </div>
-            </div>
-            <p>多语种文案/海报/短视频工作流、客户画像与精准投放辅助、线索评分、报价方案起草与 CRM 自动录入。</p>
-            <div class="module-prices">
-              <div><span>标准版（中小企业）</span><strong>¥1.5万 – 4万</strong></div>
-              <div><span>定制集成版（中大型）</span><strong>¥6万 – 15万</strong></div>
-              <div><span>参考周期</span><strong>2 – 6 周</strong></div>
-            </div>
-          </article>
-
-          <article class="module-card" data-category="service">
-            <div class="module-head">
-              <span class="module-num">02</span>
-              <div>
-                <h3>客户服务与体验</h3>
-                <span class="module-tag">留存与口碑</span>
-              </div>
-            </div>
-            <p>7×24 企微/网站/独立站智能客服、工单自动分类流转、通话/聊天自动质检、情绪识别与客户流失预警。</p>
-            <div class="module-prices">
-              <div><span>标准版（中小企业）</span><strong>¥1万 – 3万</strong></div>
-              <div><span>定制集成版（中大型）</span><strong>¥5万 – 12万</strong></div>
-              <div><span>参考周期</span><strong>1 – 5 周</strong></div>
-            </div>
-          </article>
-
-          <article class="module-card" data-category="office">
-            <div class="module-head">
-              <span class="module-num">03</span>
-              <div>
-                <h3>内部办公与知识</h3>
-                <span class="module-tag">组织提效</span>
-              </div>
-            </div>
-            <p>企业级私有知识库问答（制度/产品/历史项目）、会议纪要与文档助手、AI + RPA 跨系统单据与审批自动化。</p>
-            <div class="module-prices">
-              <div><span>标准版（中小企业）</span><strong>¥1.5万 – 4万</strong></div>
-              <div><span>定制集成版（中大型）</span><strong>¥6万 – 18万</strong></div>
-              <div><span>参考周期</span><strong>2 – 6 周</strong></div>
-            </div>
-          </article>
-
-          <article class="module-card" data-category="rd">
-            <div class="module-head">
-              <span class="module-num">04</span>
-              <div>
-                <h3>产品研发与 IT</h3>
-                <span class="module-tag">技术创新</span>
-              </div>
-            </div>
-            <p>AI 辅助编程与代码审查规范、内部代码/技术文档问答、自动化测试流水线、AIOps 日志异常检测与根因定位。</p>
-            <div class="module-prices">
-              <div><span>标准版（中小企业）</span><strong>¥2万 – 5万</strong></div>
-              <div><span>定制集成版（中大型）</span><strong>¥8万 – 20万+</strong></div>
-              <div><span>参考周期</span><strong>3 – 8 周</strong></div>
-            </div>
-          </article>
-
-          <article class="module-card" data-category="supply">
-            <div class="module-head">
-              <span class="module-num">05</span>
-              <div>
-                <h3>供应链与生产制造</h3>
-                <span class="module-tag">降本增效</span>
-              </div>
-            </div>
-            <p>销量需求预测与智能排产、采购比价与招投标审核、工业视觉质检（硬件另计）、设备预测性维护与物流调度。</p>
-            <div class="module-prices">
-              <div><span>标准版（中小企业）</span><strong>¥3万 – 8万</strong></div>
-              <div><span>定制集成版（中大型）</span><strong>¥15万 – 50万+</strong></div>
-              <div><span>参考周期</span><strong>1 – 3 个月</strong></div>
-            </div>
-          </article>
-
-          <article class="module-card" data-category="finance">
-            <div class="module-head">
-              <span class="module-num">06</span>
-              <div>
-                <h3>财务、法务与人力</h3>
-                <span class="module-tag">职能与风控</span>
-              </div>
-            </div>
-            <p>发票单据识别核验与自动对账、合同起草与条款风险审查、简历初筛匹配、AI 面试与销售实战陪练。</p>
-            <div class="module-prices">
-              <div><span>标准版（中小企业）</span><strong>¥1.5万 – 4万</strong></div>
-              <div><span>定制集成版（中大型）</span><strong>¥6万 – 15万</strong></div>
-              <div><span>参考周期</span><strong>2 – 6 周</strong></div>
-            </div>
-          </article>
-
-          <article class="module-card" data-category="bi">
-            <div class="module-head">
-              <span class="module-num">07</span>
-              <div>
-                <h3>经营决策与数据</h3>
-                <span class="module-tag">管理赋能</span>
-              </div>
-            </div>
-            <p>ChatBI 自然语言查数与经营归因、竞品动态追踪与行业研报汇总、动态定价与经营风险模拟预警。</p>
-            <div class="module-prices">
-              <div><span>标准版（中小企业）</span><strong>¥3万 – 6万</strong></div>
-              <div><span>定制集成版（中大型）</span><strong>¥10万 – 25万</strong></div>
-              <div><span>参考周期</span><strong>4 – 8 周</strong></div>
+            <div class="tier-footer">
+              <button type="button" class="btn-tier" data-preset="private">选此方案测算 →</button>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="delivery" class="section">
+    <!-- Section 02: 7-Module Interactive Blueprint Workbench -->
+    <section id="modules" class="section section-white">
       <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">03 / 交付形态说明</span>
-          <h2>四种灵活交付方式，匹配不同安全与集成要求</h2>
+        <div class="section-head reveal-fade">
+          <div class="section-index mono">02 / BUSINESS MODULES WORKBENCH</div>
+          <div class="section-head-row">
+            <h2>按业务模块单项报价明细</h2>
+            <p>支持单模块独立采购或按需组合选配，点击左侧模块查看系统架构与交付范围。</p>
+          </div>
         </div>
 
-        <div class="delivery-grid">
-          <div class="delivery-item">
-            <span class="delivery-step">01</span>
+        <div class="workbench reveal-fade">
+          <div class="workbench-nav" id="workbenchNav" role="tablist" aria-label="业务模块列表">
+            <div class="workbench-indicator" id="workbenchIndicator" aria-hidden="true"></div>
+            <!-- Populated by script.js -->
+          </div>
+
+          <div class="workbench-stage" id="workbenchStage" role="tabpanel" aria-live="polite">
+            <div class="stage-top">
+              <div>
+                <div class="stage-meta">
+                  <span class="mono stage-code" id="stageCode">MODULE 01</span>
+                  <span class="stage-value" id="stageValue">获客与增长</span>
+                </div>
+                <h3 id="stageTitle">营销与销售</h3>
+              </div>
+              <div class="stage-cycle-box">
+                <span class="mono">参考交付周期</span>
+                <strong class="mono" id="stageCycle">2 – 6 周</strong>
+              </div>
+            </div>
+
+            <div class="stage-diagram" aria-label="模块系统架构示意">
+              <svg viewBox="0 0 680 120" class="arch-svg" id="stageSvg" role="img" aria-label="业务流与智能体集成架构">
+                <line x1="165" y1="60" x2="255" y2="60" class="arch-track" />
+                <line x1="165" y1="60" x2="255" y2="60" class="arch-pulse" />
+                <line x1="425" y1="60" x2="515" y2="60" class="arch-track" />
+                <line x1="425" y1="60" x2="515" y2="60" class="arch-pulse arch-pulse-delay" />
+
+                <rect x="10" y="24" width="155" height="72" class="arch-node" />
+                <text x="24" y="48" class="arch-node-kicker">01 INPUT</text>
+                <text x="24" y="72" class="arch-node-label" id="svgInput">企微 / 线索 / 海报需求</text>
+
+                <rect x="255" y="18" width="170" height="84" class="arch-node arch-node-core" />
+                <circle cx="272" cy="36" r="3" class="arch-core-dot" />
+                <text x="282" y="40" class="arch-node-kicker-core">ASCEN AGENT</text>
+                <text x="272" y="66" class="arch-node-label-core" id="svgCore">多语种内容与线索引擎</text>
+                <text x="272" y="86" class="arch-node-sub-core">工作流编排 · 权限可控</text>
+
+                <rect x="515" y="24" width="155" height="72" class="arch-node" />
+                <text x="529" y="48" class="arch-node-kicker">03 OUTPUT</text>
+                <text x="529" y="72" class="arch-node-label" id="svgOutput">报价起草与 CRM 录入</text>
+              </svg>
+            </div>
+
+            <div class="stage-scope">
+              <span class="scope-label mono">CORE DELIVERABLES // 核心服务与交付范围</span>
+              <p id="stageDesc">多语种文案/海报/短视频工作流、客户画像与精准投放辅助、线索评分、报价方案起草与 CRM 自动录入。</p>
+            </div>
+
+            <div class="stage-pricing-grid">
+              <div class="price-col">
+                <span class="price-tier-label">标准版（中小企业）</span>
+                <strong class="price-val mono" id="stageStdPrice">¥1.5万 – 4万</strong>
+                <div class="range-track" aria-hidden="true">
+                  <div class="range-fill" id="stageStdBar" style="width: 35%"></div>
+                </div>
+              </div>
+              <div class="price-col price-col-custom">
+                <span class="price-tier-label">定制集成版（中大型）</span>
+                <strong class="price-val mono" id="stageCustomPrice">¥6万 – 15万</strong>
+                <div class="range-track" aria-hidden="true">
+                  <div class="range-fill range-fill-signal" id="stageCustomBar" style="width: 65%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-actions">
+              <button type="button" class="btn-text-action" id="addToEstimatorBtn">将此模块加入预算测算 +</button>
+              <button type="button" class="btn-text-action" id="toggleAllModulesBtn" aria-expanded="false">
+                展开全部 7 项模块对比总表 ↓
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="all-modules-drawer" id="allModulesDrawer" hidden>
+          <div class="table-scroll">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>业务模块</th>
+                  <th>价值定位</th>
+                  <th>核心服务与交付范围</th>
+                  <th>标准版（中小企业）</th>
+                  <th>定制集成版（中大型）</th>
+                  <th>参考周期</th>
+                </tr>
+              </thead>
+              <tbody id="allModulesTbody">
+                <!-- Populated by script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Interactive Budget & ROI Estimator -->
+    <section id="estimator" class="section section-gray">
+      <div class="container">
+        <div class="section-head reveal-fade">
+          <div class="section-index mono">03 / INTERACTIVE QUOTATION ESTIMATOR</div>
+          <div class="section-head-row">
+            <h2>企业级 AI 预算与周期快速测算</h2>
+            <p>勾选您的企业规模、目标业务模块与部署方式，实时生成贴合官方标准的参考预算区间。</p>
+          </div>
+        </div>
+
+        <div class="estimator-grid reveal-fade">
+          <div class="estimator-controls">
+            <div class="control-group">
+              <div class="control-title">
+                <span class="mono">STEP 01</span>
+                <strong>选择企业人员规模</strong>
+              </div>
+              <div class="radio-cards" id="scaleOptions">
+                <label class="radio-card">
+                  <input type="radio" name="companyScale" value="small" />
+                  <span class="rc-box">
+                    <strong>10 – 50 人</strong>
+                    <small>小微 / 外贸团队</small>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="companyScale" value="medium" checked />
+                  <span class="rc-box">
+                    <strong>50 – 300 人</strong>
+                    <small>成长型 / 工厂 / 跨境</small>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="companyScale" value="large" />
+                  <span class="rc-box">
+                    <strong>300 人以上</strong>
+                    <small>中大型 / 制造 / 集团</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-title">
+                <span class="mono">STEP 02</span>
+                <strong>勾选优先落地的业务模块（可多选）</strong>
+              </div>
+              <div class="module-checks" id="estimatorModules">
+                <!-- Populated by script.js -->
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-title">
+                <span class="mono">STEP 03</span>
+                <strong>选择系统部署与集成深度</strong>
+              </div>
+              <div class="radio-cards" id="deployOptions">
+                <label class="radio-card">
+                  <input type="radio" name="deployMode" value="saas" />
+                  <span class="rc-box">
+                    <strong>标准化 SaaS 配置</strong>
+                    <small>开箱即用 · 快速验证</small>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="deployMode" value="agent" checked />
+                  <span class="rc-box">
+                    <strong>专属智能体 + 企微/钉钉/飞书</strong>
+                    <small>打通轻量化系统 API</small>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="deployMode" value="private" />
+                  <span class="rc-box">
+                    <strong>本地 / 专有云私有化部署</strong>
+                    <small>数据不出内网 · 深度集成</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="estimator-output" aria-live="polite">
+            <div class="output-header">
+              <span class="mono">ESTIMATED REFERENCE</span>
+              <span class="output-tier-badge" id="estTierBadge">部门提效版（主推）</span>
+            </div>
+
+            <div class="output-main-metric">
+              <span class="metric-label">软件实施参考区间</span>
+              <div class="metric-value mono" id="estPriceRange">¥3.0万 – 8.0万</div>
+            </div>
+
+            <div class="output-sub-metrics">
+              <div>
+                <span>预计交付周期</span>
+                <strong class="mono" id="estCycleRange">3 – 6 周</strong>
+              </div>
+              <div>
+                <span>建议付款节点</span>
+                <strong class="mono" id="estPaymentPlan">5-4-1</strong>
+              </div>
+              <div>
+                <span>年度运维参考</span>
+                <strong class="mono">首年实施费 15%–20%/年</strong>
+              </div>
+            </div>
+
+            <div class="output-hardware-note" id="estHardwareNote" hidden>
+              <strong>本地算力硬件提示：</strong>
+              <span>私有化部署涉及的本地 GPU 推理服务器（约 ¥8万 – 30万）建议单独列项或由客户直采，不混入软件实施费。</span>
+            </div>
+
+            <div class="output-summary-box">
+              <span class="mono">SELECTED SCOPE</span>
+              <p id="estSelectedText">已选 2 项模块：客户服务与体验、内部办公与知识</p>
+            </div>
+
+            <div class="output-actions">
+              <button type="button" class="btn btn-primary btn-full" id="copyEstimateBtn">复制需求测算摘要</button>
+              <a href="#contact" class="btn btn-outline btn-full">带测算结果预约沟通</a>
+            </div>
+            <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Dark Obsidian Delivery & Visual Showcase -->
+    <section id="delivery" class="section section-obsidian">
+      <div class="container">
+        <div class="section-head section-head-dark reveal-fade">
+          <div class="section-index mono">04 / DELIVERY ARCHITECTURE &amp; SCENARIOS</div>
+          <div class="section-head-row">
+            <h2>交付形态与大湾区行业实景</h2>
+            <p>从开箱即用的轻量验证，到数据不出内网的本地推理底座，全栈适配制造业与成长型企业合规要求。</p>
+          </div>
+        </div>
+
+        <div class="visual-trio reveal-fade">
+          <figure class="trio-card">
+            <img src="assets/scene-manufacturing.jpg" alt="精密制造与供应链 AI 落地场景" loading="lazy" />
+            <figcaption>
+              <span class="mono">01 / MANUFACTURING</span>
+              <strong>供应链与精密制造</strong>
+              <p>需求预测、智能排产、工业视觉质检与设备预测性维护</p>
+            </figcaption>
+          </figure>
+          <figure class="trio-card">
+            <img src="assets/scene-private-cloud.jpg" alt="企业级本地私有化大模型算力底座" loading="lazy" />
+            <figcaption>
+              <span class="mono">02 / ON-PREMISE</span>
+              <strong>内网私有化算力部署</strong>
+              <p>开源模型本地推理与微调，细粒度权限隔离，核心数据不出厂</p>
+            </figcaption>
+          </figure>
+          <figure class="trio-card">
+            <img src="assets/scene-advisory.jpg" alt="企业战略咨询与实战内训会议室" loading="lazy" />
+            <figcaption>
+              <span class="mono">03 / ADVISORY</span>
+              <strong>战略诊断与实战内训</strong>
+              <p>业务场景 ROI 评估、落地路线图规划与团队实操内训</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="delivery-grid reveal-fade" id="spotlightGrid">
+          <article class="delivery-card">
+            <span class="delivery-num mono">01</span>
             <h3>标准化 SaaS 配置</h3>
             <p>开箱即用，低门槛快速验证通用办公、客服、设计与营销场景。</p>
-          </div>
-          <div class="delivery-item">
-            <span class="delivery-step">02</span>
+          </article>
+          <article class="delivery-card">
+            <span class="delivery-num mono">02</span>
             <h3>专属智能体开发（AI Agent）</h3>
             <p>深度对接企业微信、钉钉、飞书及现有 ERP / CRM / OA / MES 系统 API，实现端到端自动执行。</p>
-          </div>
-          <div class="delivery-item">
-            <span class="delivery-step">03</span>
+          </article>
+          <article class="delivery-card">
+            <span class="delivery-num mono">03</span>
             <h3>私有化部署与模型微调</h3>
             <p>本地或专有云推理部署，结合企业专有数据微调与细粒度权限隔离，满足高安全与行业合规要求。</p>
-          </div>
-          <div class="delivery-item">
-            <span class="delivery-step">04</span>
+          </article>
+          <article class="delivery-card">
+            <span class="delivery-num mono">04</span>
             <h3>企业战略咨询与内训</h3>
             <p>业务场景诊断、ROI 评估、AI 落地路线图规划及团队实操内训（内训参考价：<strong>¥5,000 – 1.2万 / 天</strong>）。</p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="terms" class="section section-alt">
+    <!-- Section 05: Commercial Terms & Contact -->
+    <section id="terms" class="section section-white">
       <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">04 / 持续费用与商务条款</span>
-          <h2>透明计费标准，无隐性捆绑</h2>
+        <div class="section-head reveal-fade">
+          <div class="section-index mono">05 / COMMERCIAL TERMS &amp; SLA</div>
+          <div class="section-head-row">
+            <h2>持续费用与商务条款</h2>
+            <p>透明计费标准，算力直充与硬件直采独立列项，无隐性捆绑。</p>
+          </div>
         </div>
 
-        <div class="terms-table-wrap">
-          <table class="terms-table">
-            <tbody>
-              <tr>
-                <th>API / 模型算力费</th>
-                <td>建议由客户自行充值官方账号（最透明），或按实际消耗 + 10%–20% 代管服务费结算。</td>
-              </tr>
-              <tr>
-                <th>年度运维与调优</th>
-                <td>按首年实施费的 <strong>15% – 20%/年</strong> 收取（或轻量包月 <strong>¥1,500 – 5,000/月</strong>），含知识库更新指导、Prompt/工作流调优、模型升级适配与故障响应。</td>
-              </tr>
-              <tr>
-                <th>POC 调研与原型验证</th>
-                <td><strong>¥3,000 – ¥8,000</strong>（正式签约后全额抵扣项目款）。</td>
-              </tr>
-              <tr>
-                <th>付款节点参考</th>
-                <td>中小项目建议 <strong>5-4-1</strong>（签约 50% / 验收 40% / 稳定运行 1 个月 10%）；定制大项目 <strong>4-3-2-1</strong>。</td>
-              </tr>
-              <tr>
-                <th>本地算力硬件说明</th>
-                <td>私有化部署涉及的本地 GPU 推理服务器（按并发与模型规模约 <strong>¥8万 – 30万</strong>）建议单独列项或由客户直采，不混入软件实施费。</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="terms-ledger reveal-fade">
+          <div class="terms-row">
+            <div class="terms-key">API / 模型算力费</div>
+            <div class="terms-val">建议由客户自行充值官方账号（最透明），或按实际消耗 + 10%–20% 代管服务费结算。</div>
+          </div>
+          <div class="terms-row">
+            <div class="terms-key">年度运维与调优</div>
+            <div class="terms-val">按首年实施费的 <strong>15% – 20%/年</strong> 收取（或轻量包月 <strong>¥1,500 – 5,000/月</strong>），含知识库更新指导、Prompt/工作流调优、模型升级适配与故障响应。</div>
+          </div>
+          <div class="terms-row">
+            <div class="terms-key">POC 调研与原型验证</div>
+            <div class="terms-val"><strong>¥3,000 – ¥8,000</strong>（正式签约后全额抵扣项目款）。</div>
+          </div>
+          <div class="terms-row">
+            <div class="terms-key">付款节点参考</div>
+            <div class="terms-val">中小项目建议 <strong>5-4-1</strong>（签约 50% / 验收 40% / 稳定运行 1 个月 10%）；定制大项目 <strong>4-3-2-1</strong>。</div>
+          </div>
+          <div class="terms-row">
+            <div class="terms-key">本地算力硬件说明</div>
+            <div class="terms-val">私有化部署涉及的本地 GPU 推理服务器（按并发与模型规模约 <strong>¥8万 – 30万</strong>）建议单独列项或由客户直采，不混入软件实施费。</div>
+          </div>
         </div>
-        <p class="terms-disclaimer">
-          注：以上报价为软件实施与咨询服务参考区间，不含税点、第三方模型 API 消耗及硬件采购费用；最终方案与价格以实际业务需求调研评估为准。
+
+        <p class="terms-note reveal-fade">
+          以上报价为软件实施与咨询服务参考区间，不含税点、第三方模型 API 消耗及硬件采购费用；最终方案与价格以实际业务需求调研评估为准。
         </p>
       </div>
     </section>
 
-    <section id="contact" class="section contact-section">
-      <div class="container contact-grid">
-        <div>
-          <span class="section-kicker">05 / 联系我们</span>
-          <h2>预约业务调研或获取定制报价</h2>
-          <p class="contact-lead">欢迎深圳及大湾区企业预约上门调研或线上方案沟通，我们先帮您梳理 1–2 个高 ROI 切入场景。</p>
-        </div>
-        <div class="contact-card">
-          <div class="contact-row">
-            <span>公司名称</span>
-            <strong>深圳市亚森科技有限公司<br /><small>SHENZHEN ASCEN TECHNOLOGY CO., LTD</small></strong>
+    <section id="contact" class="section section-gray">
+      <div class="container">
+        <div class="contact-layout reveal-fade">
+          <div class="contact-intro">
+            <div class="section-index mono">06 / CONTACT &amp; INQUIRY</div>
+            <h2>预约业务调研或获取定制报价</h2>
+            <p>欢迎深圳及粤港澳大湾区企业预约上门调研或线上方案沟通，我们先协助梳理 1–2 个高 ROI 切入场景并评估 POC 原型方案。</p>
           </div>
-          <div class="contact-row">
-            <span>公司地址</span>
-            <strong>广东省深圳市龙岗区南联镇向前村向银路 34 号盈丰工业区 D 幢 5 楼</strong>
-          </div>
-          <div class="contact-row">
-            <span>联系电话</span>
-            <strong><a href="tel:13554704986">13554704986</a></strong>
-          </div>
-          <div class="contact-row">
-            <span>联系邮箱</span>
-            <strong><a href="mailto:23073301@QQ.com">23073301@QQ.com</a></strong>
+
+          <div class="contact-ledger">
+            <div class="contact-item">
+              <span class="mono">COMPANY</span>
+              <div>
+                <strong>深圳市亚森科技有限公司</strong>
+                <small>SHENZHEN ASCEN TECHNOLOGY CO., LTD</small>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="mono">ADDRESS</span>
+              <div>
+                <strong>广东省深圳市龙岗区南联镇向前村向银路 34 号盈丰工业区 D 幢 5 楼</strong>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="mono">PHONE</span>
+              <div class="contact-action-row">
+                <a href="tel:13554704986" class="mono">13554704986</a>
+                <button type="button" class="copy-chip" data-copy="13554704986">复制号码</button>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="mono">EMAIL</span>
+              <div class="contact-action-row">
+                <a href="mailto:23073301@QQ.com" class="mono">23073301@QQ.com</a>
+                <button type="button" class="copy-chip" data-copy="23073301@QQ.com">复制邮箱</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -359,8 +600,14 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 深圳市亚森科技有限公司 · SHENZHEN ASCEN TECHNOLOGY CO., LTD</span>
-      <span>ai.tctec.com</span>
+      <div class="footer-brand">
+        <img src="assets/ascen-logo.webp" alt="深圳市亚森科技有限公司" width="24" height="24" />
+        <span>© 2026 深圳市亚森科技有限公司 · SHENZHEN ASCEN TECHNOLOGY CO., LTD</span>
+      </div>
+      <div class="footer-links mono">
+        <a href="https://tctec.com" target="_blank" rel="noopener noreferrer">tctec.com 主站 ↗</a>
+        <span>ai.tctec.com</span>
+      </div>
     </div>
   </footer>
 
