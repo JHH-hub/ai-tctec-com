@@ -136,6 +136,25 @@ const MODULES_DATA = [
     svgOutput: '自然语言查数与风险预警',
     defaultChecked: false,
   },
+  {
+    id: 'geo',
+    num: '08',
+    name: 'GEO 生成式引擎优化',
+    value: 'AI 搜索获客',
+    desc: '面向跨境出海 B2B 与电商客户：ChatGPT / Perplexity / DeepSeek / 豆包多引擎可见度体检、llms.txt 与 JSON-LD 结构化改造、站内 Fact Sheet/FAQ 及站外高引用率喂料交付（联系可免费领首份 PDF 体检报告）。',
+    stdPrice: '¥0.8万 – 2.5万',
+    stdRange: [0.8, 2.5],
+    customPrice: '¥4万 – 10万',
+    customRange: [4, 10],
+    stdBar: 20,
+    customBar: 35,
+    cycle: '1 – 3 周',
+    cycleRange: [1, 3],
+    svgInput: '官网 / 品牌资料 / 竞品词',
+    svgCore: '多引擎 GEO 诊断与喂料引擎',
+    svgOutput: 'llms.txt / Schema / 站外引流',
+    defaultChecked: false,
+  },
 ];
 
 /* 1. Subtle Engineering Coordinate Grid on Hero Canvas */
@@ -357,11 +376,11 @@ function initModuleWorkbench() {
       if (isHidden) {
         drawer.removeAttribute('hidden');
         toggleAllBtn.setAttribute('aria-expanded', 'true');
-        toggleAllBtn.textContent = '收起全部 7 项模块对比总表 ↑';
+        toggleAllBtn.textContent = '收起全部 8 项模块对比总表 ↑';
       } else {
         drawer.setAttribute('hidden', '');
         toggleAllBtn.setAttribute('aria-expanded', 'false');
-        toggleAllBtn.textContent = '展开全部 7 项模块对比总表 ↓';
+        toggleAllBtn.textContent = '展开全部 8 项模块对比总表 ↓';
       }
     });
   }
